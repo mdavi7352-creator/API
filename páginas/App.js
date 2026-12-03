@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 
 import {
@@ -21,9 +20,8 @@ import { StatusBar } from 'expo-status-bar';
 
 import Quiz from './quiz';
 import Carta from './carta';
-// --------------------------------------------------
+
 // CONFIGURAÇÕES
-// --------------------------------------------------
 
 const URL_BASE = 'https://potterapi-fedeperin.vercel.app/pt/characters';
 
@@ -44,7 +42,6 @@ const CORES = {
   azul: '#3D4C5D',
   amarelo: '#A58A4E',
 };
-
 // --------------------------------------------------
 // ANIMAÇÃO DE CARREGAMENTO
 // --------------------------------------------------
@@ -101,7 +98,8 @@ function Header({ pagina, setPagina }) {
     { id: 3, nome: 'Personagens' },
     { id: 5, nome: 'Carta' },
     { id: 4, nome: 'Quiz' },
-
+    { id: 6, nome: 'Sobre a API' },
+  ]
 
   return (
     <View style={styles.header}>
@@ -741,6 +739,118 @@ function PesquisaAPI({
   );
 }
 
+
+function SobreAPI() {
+  return (
+    <ScrollView
+      style={styles.pagina}
+      contentContainerStyle={styles.conteudoPagina}
+      showsVerticalScrollIndicator={false}
+    >
+      <TituloSecao
+        pequeno="TECNOLOGIA POR TRÁS DA MAGIA"
+        titulo="Sobre a API"
+        descricao="Conheça a tecnologia utilizada no Wizard World."
+      />
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ API UTILIZADA
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          Harry Potter API
+        </Text>
+
+        <Text style={styles.infoCasaComplemento}>
+           https://publicapis.dev/resource/harry-potter/0h9d157l
+        </Text>
+      </View>
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ OBJETIVO DA API
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          A API permite acessar informações dos
+          personagens do universo Harry Potter.
+          No Wizard World, ela é utilizada para
+          realizar pesquisas e apresentar os
+          resultados aos usuários.
+        </Text>
+      </View>
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ DADOS DISPONÍVEIS
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          • Nome completo
+          {'\n'}• Apelido
+          {'\n'}• Casa de Hogwarts
+          {'\n'}• Intérprete
+          {'\n'}• Data de nascimento
+          {'\n'}• Imagem do personagem
+        </Text>
+      </View>
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ COMO A API FUNCIONA?
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          O aplicativo realiza uma requisição HTTP
+          utilizando o método GET. Os dados recebidos
+          são processados em formato JSON e exibidos
+          na página de personagens.
+        </Text>
+      </View>
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ ENDEREÇO DA API
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          https://publicapis.dev/resource/
+          harry-potter/0h9d157l
+        </Text>
+      </View>
+
+      <View style={styles.infoCasaCard}>
+        <Text style={styles.infoCasaTitulo}>
+          ✧ TECNOLOGIAS UTILIZADAS
+        </Text>
+
+        <Text style={styles.infoCasaTexto}>
+          • React Native
+          {'\n'}• JavaScript
+          {'\n'}• Fetch API
+          {'\n'}• JSON
+          {'\n'}• Expo
+        </Text>
+      </View>
+
+      <View style={styles.rodape}>
+        <Text style={styles.rodapeOrnamento}>
+          ❧ ✧ ❧
+        </Text>
+
+        <Text style={styles.rodapeTexto}>
+          WIZARD WORLD
+        </Text>
+
+        <Text style={styles.rodapeSubtexto}>
+          A tecnologia também pode fazer magia.
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
 // --------------------------------------------------
 // APLICATIVO PRINCIPAL
 // --------------------------------------------------
@@ -843,13 +953,16 @@ export default function App() {
             clearData={clearData}
           />
         )}
-  pagina === 5 && (
+        {pagina === 5 && (
           <Carta />
         )}
-
         {pagina === 4 && (
           <Quiz />
         )}
+
+        {pagina === 6 && (
+  <SobreAPI />
+)}
 
         
       </View>
